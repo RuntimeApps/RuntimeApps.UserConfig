@@ -11,7 +11,7 @@ using RuntimeApps.UserConfig.AspNet;
 using RuntimeApps.UserConfig.EntityFrameworkCore;
 using RuntimeApps.UserConfig.AspNetSample;
 using RuntimeApps.Authentication.Interface;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,10 +46,6 @@ builder.Services.AddAddUserConfigServicesWithEFCore<ApplicationDbContext>(option
     builder.Configuration.GetSection("UserConfigOption").Bind(option);
 });
 
-builder.Services.AddAutoMapper(conf => {
-    conf.AddProfile<IdentityUserMapper<IdentityUser, IdentityUserDto, string>>();
-});
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c => {
     c.SwaggerDoc("v1", new OpenApiInfo {
@@ -57,22 +53,14 @@ builder.Services.AddSwaggerGen(c => {
         Version = "v1"
     });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
-        In = ParameterLocation.Header,
-        Description = "Please insert JWT with Bearer into field",
-        Name = "Authorization",
-        Type = SecuritySchemeType.ApiKey
+        Description = "Enter a JWT bearer token",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT"
     });
-    c.AddSecurityRequirement(new OpenApiSecurityRequirement {
-                    {
-                        new OpenApiSecurityScheme {
-                            Reference = new OpenApiReference {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        new string[] { }
-                    }
-                });
+    c.AddSecurityRequirement(document => new OpenApiSecurityRequirement {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
 });
 
 var app = builder.Build();
