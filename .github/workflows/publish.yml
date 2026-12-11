@@ -33,7 +33,7 @@ jobs:
           10.0.x
           11.0.x
     - name: Build .NET 10 library targets
-      run: dotnet build RuntimeApps.UserConfig.EntityFrameworkCore/RuntimeApps.UserConfig.EntityFrameworkCore.csproj --configuration Release --framework net10.0
+      run: dotnet build src/RuntimeApps.UserConfig.EntityFrameworkCore/RuntimeApps.UserConfig.EntityFrameworkCore.csproj --configuration Release --framework net10.0
     - name: Run tests
       run: dotnet test --configuration Release
 
