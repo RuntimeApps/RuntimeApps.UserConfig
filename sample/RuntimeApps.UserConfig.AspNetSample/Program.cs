@@ -1,17 +1,17 @@
-﻿using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using RuntimeApps.Authentication.Controller;
 using RuntimeApps.Authentication.EF.Extensions;
 using RuntimeApps.Authentication.Extensions;
+using RuntimeApps.Authentication.Interface;
 using RuntimeApps.Authentication.Model;
 using RuntimeApps.UserConfig.AspNet;
-using RuntimeApps.UserConfig.EntityFrameworkCore;
 using RuntimeApps.UserConfig.AspNetSample;
-using RuntimeApps.Authentication.Interface;
-using Microsoft.OpenApi;
+using RuntimeApps.UserConfig.EntityFrameworkCore;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
