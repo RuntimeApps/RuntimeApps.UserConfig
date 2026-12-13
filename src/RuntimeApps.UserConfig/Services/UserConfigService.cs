@@ -13,18 +13,16 @@ namespace RuntimeApps.UserConfig.Services {
         }
 
         public virtual async Task<TValue?> GetAsync<TValue>(string key, string? userId = null, CancellationToken cancellationToken = default) {
-            await CheckKey(key, ActionType.Get, userId, cancellationToken);
+            await CheckKeyAsync(key, ActionType.Get, userId, cancellationToken);
             var cachedItem = await _cacheService.GetAsync<TValue>(key, userId);
             if(cachedItem != null)
                 return cachedItem.Value;
 
             var result = await _store.GetAsync<TValue>(key, userId, cancellationToken);
-            if(result == null) {
-                result = await GetDefaultConfig<TValue>(key, cancellationToken);
-            }
-            else {
+            if(result == null)
+                result = await GetDefaultConfigAsync<TValue>(key, cancellationToken);
+            else
                 await _cacheService.SetAsync(result);
-            }
 
             if(result == null)
                 return default;
@@ -32,13 +30,13 @@ namespace RuntimeApps.UserConfig.Services {
         }
 
         public virtual async Task ResetAsync(string key, string? userId, CancellationToken cancellationToken = default) {
-            await CheckKey(key, ActionType.Reset, userId, cancellationToken);
+            await CheckKeyAsync(key, ActionType.Reset, userId, cancellationToken);
             await _store.ResetAsync(key, userId, cancellationToken);
             await _cacheService.RemoveAsync(key, userId);
         }
 
         public virtual async Task SetAsync<TConfig>(UserConfigModel<TConfig> userConfig, CancellationToken cancellationToken = default) {
-            await CheckKey(userConfig.Key, ActionType.Set, userConfig.UserId, cancellationToken);
+            await CheckKeyAsync(userConfig.Key, ActionType.Set, userConfig.UserId, cancellationToken);
             var checkValue = await _userConfigValidation.ValidateValueAsync(userConfig, cancellationToken);
             if(!checkValue)
                 throw new InvalidValueModelException(userConfig.Key, userConfig.Value);
@@ -47,7 +45,7 @@ namespace RuntimeApps.UserConfig.Services {
             await _cacheService.RemoveAsync(userConfig.Key, userConfig.UserId);
         }
 
-        protected virtual async Task CheckKey(string key, ActionType actionType, string? userId = null, CancellationToken cancellationToken = default) {
+        protected virtual async Task CheckKeyAsync(string key, ActionType actionType, string? userId = null, CancellationToken cancellationToken = default) {
             if(string.IsNullOrEmpty(key))
                 throw new NullReferenceException(nameof(key));
 
@@ -56,15 +54,15 @@ namespace RuntimeApps.UserConfig.Services {
                 throw new InvalidConfigKeyException(key);
         }
 
-        private async Task<UserConfigModel<TValue>?> GetDefaultConfig<TValue>(string key, CancellationToken cancellationToken = default) {
+        private async Task<UserConfigModel<TValue>?> GetDefaultConfigAsync<TValue>(string key, CancellationToken cancellationToken = default) {
             var cachedItem = await _cacheService.GetAsync<TValue>(key);
             if(cachedItem != null)
                 return cachedItem;
 
             var result = await _store.GetAsync<TValue>(key, null, cancellationToken);
-            if(result != null) {
+            if(result != null)
                 await _cacheService.SetAsync(result);
-            }
+
             return result;
         }
     }

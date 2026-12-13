@@ -19,11 +19,10 @@ namespace RuntimeApps.UserConfig.Services {
                 return Task.FromResult(result);
 
             result = _option.Value.ValidDefaultKeus.Contains(key);
-            if(result &&
-                (actionType == ActionType.Get || string.IsNullOrEmpty(userId)))
-                return Task.FromResult(result);
-
-            return Task.FromResult(false);
+            return result &&
+                (actionType == ActionType.Get || string.IsNullOrEmpty(userId))
+                ? Task.FromResult(result)
+                : Task.FromResult(false);
         }
 
         public virtual Task<bool> ValidateValueAsync<T>(UserConfigModel<T> inputModel, CancellationToken cancellationToken) =>

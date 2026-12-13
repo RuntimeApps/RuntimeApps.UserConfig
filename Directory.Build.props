@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Report IDE style rules during build, not only in the editor -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Required for IDE0005 (unused using) to work in build -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Silence the XML-comment warnings that the line above switches on -->
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS1572;CS1574;CS1587;CS1712;CS1734</NoWarn>
+  </PropertyGroup>
+</Project>

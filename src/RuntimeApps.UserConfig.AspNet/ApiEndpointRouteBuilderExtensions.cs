@@ -31,16 +31,18 @@ namespace RuntimeApps.UserConfig.AspNet {
             });
 
             routeGroup.MapGet("/{key}/default", async Task<Results<Ok<object>, ValidationProblem>> (string key, IUserConfigService userConfigService, CancellationToken cancellationToken) => {
-                try{
+                try {
                     var result = await userConfigService.GetAsync<object>(key, null, cancellationToken);
                     return TypedResults.Ok(result);
-                } catch(InvalidConfigKeyException keyException) {
+                }
+                catch(InvalidConfigKeyException keyException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return KeyNotFoundProblem(keyException.Key);
-                } catch(InvalidValueModelException) {
+                }
+                catch(InvalidValueModelException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return InvalidValueroblem();
                 }
             });
@@ -54,29 +56,33 @@ namespace RuntimeApps.UserConfig.AspNet {
                         UserId = userId
                     }, cancellationToken);
                     return TypedResults.Ok();
-                } catch(InvalidConfigKeyException keyException) {
+                }
+                catch(InvalidConfigKeyException keyException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return KeyNotFoundProblem(keyException.Key);
-                } catch(InvalidValueModelException) {
+                }
+                catch(InvalidValueModelException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return InvalidValueroblem();
                 }
             });
 
             routeGroup.MapDelete("/{key}", async Task<Results<Ok, ValidationProblem>> (string key, HttpContext httpContext, IUserConfigService userConfigService, CancellationToken cancellationToken) => {
-                try{
+                try {
                     var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
                     await userConfigService.ResetAsync(key, userId!, cancellationToken);
                     return TypedResults.Ok();
-                } catch(InvalidConfigKeyException keyException) {
+                }
+                catch(InvalidConfigKeyException keyException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return KeyNotFoundProblem(keyException.Key);
-                } catch(InvalidValueModelException) {
+                }
+                catch(InvalidValueModelException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return InvalidValueroblem();
                 }
             });
@@ -88,19 +94,21 @@ namespace RuntimeApps.UserConfig.AspNet {
             var routeGroup = endpoints.MapGroup("").RequireAuthorization();
 
             routeGroup.MapPost("/{key}/default", async Task<Results<Ok, ValidationProblem>> (string key, [FromBody] object body, IUserConfigService userConfigService, CancellationToken cancellationToken) => {
-                try{
+                try {
                     await userConfigService.SetAsync(new UserConfigModel<object> {
                         Key = key,
                         Value = body,
                     }, cancellationToken);
                     return TypedResults.Ok();
-                } catch(InvalidConfigKeyException keyException) {
+                }
+                catch(InvalidConfigKeyException keyException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return KeyNotFoundProblem(keyException.Key);
-                } catch(InvalidValueModelException) {
+                }
+                catch(InvalidValueModelException) {
                     if(throwKnownException)
-                        throw; 
+                        throw;
                     return InvalidValueroblem();
                 }
             });

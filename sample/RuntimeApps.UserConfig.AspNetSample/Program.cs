@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -82,7 +82,8 @@ if(app.Environment.IsDevelopment()) {
                 if(!addRoleResult.Succeeded)
                     throw new Exception($"Add role error: {addRoleResult}");
             }
-        } catch(Exception ex) {
+        }
+        catch(Exception ex) {
             var logger = services.GetRequiredService<ILogger<Program>>();
             logger.LogError(ex, "An error occurred while seeding the database.");
         }
